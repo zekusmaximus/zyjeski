@@ -2,6 +2,7 @@
 title = "The Cellar Door"
 date = 2025-07-20T10:00:00-07:00
 draft = false
+list_image = "/images/stories/cellar.png"
 tags = ['fiction', 'recursive']
 description = 'Flash fiction exploring recursion and self-reflection.'
 +++

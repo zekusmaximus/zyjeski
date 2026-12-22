@@ -1,210 +1,32 @@
-<!-- themes/AUTHOR/layouts/partials/header.html -->
-<div class="header-content">
-  <!-- Accessibility Controls - Left Side -->
-  <div class="accessibility-controls" role="region" aria-label="Accessibility settings">
-    <button id="high-contrast-toggle" 
-            class="accessibility-btn" 
-            aria-label="Toggle high contrast mode"
-            aria-pressed="false"
-            title="Toggle high contrast mode">
-      <span class="btn-icon contrast-icon" aria-hidden="true">◐</span>
-      <span class="btn-text sr-only">High Contrast</span>
-    </button>
-    
-    <button id="reduced-motion-toggle" 
-            class="accessibility-btn" 
-            aria-label="Toggle reduced motion"
-            aria-pressed="false"
-            title="Toggle reduced motion">
-      <span class="btn-icon motion-icon" aria-hidden="true">⚡</span>
-      <span class="btn-text sr-only">Reduce Motion</span>
-    </button>
-    
-    <button id="focus-outline-toggle" 
-            class="accessibility-btn" 
-            aria-label="Toggle enhanced focus indicators"
-            aria-pressed="false"
-            title="Toggle enhanced focus indicators">
-      <span class="btn-icon focus-icon" aria-hidden="true">⊡</span>
-      <span class="btn-text sr-only">Focus Mode</span>
-    </button>
-  </div>
-  
-  <!-- Center Site Title -->
-  <div class="header-branding">
-    {{ $subtitle := "Speculative Fiction Author" }}
-    {{ if hasSuffix site.Title (printf " %s" $subtitle) }}
-      {{ $name := replace site.Title (printf " %s" $subtitle) "" }}
-      <h1 class="site-title">
-        <span class="site-title-name">{{ $name }}</span>
-        <span class="site-title-subtitle">{{ $subtitle }}</span>
-      </h1>
-    {{ else }}
-      <h1 class="site-title">{{ site.Title }}</h1>
-    {{ end }}
-  </div>
-  
-  <!-- Right Side - Symmetrical Balance -->
-  <div class="author-name-container" aria-hidden="true">
-    <!-- Empty div for symmetry with accessibility controls -->
-  </div>
-
-  <!-- Conversion CTA -->
-  <a href="https://a.co/d/dycp8GH"
-     class="header-cta"
-     aria-label="Order The Forms Must Flow on Amazon"
-     target="_blank"
-     rel="noopener">Buy</a>
-
-  <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-    <span class="toggle-bar"></span>
-    <span class="toggle-bar"></span>
-    <span class="toggle-bar"></span>
-  </button>
+<div class="wrap masthead">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">
+    {{ partial "mark.html" . }}
+    <span>{{ site.Params.author }}<small>Speculative fiction author</small></span>
+  </a>
+  <div class="desktop-nav">{{ partial "menu.html" . }}</div>
+  <details class="display-options" hidden>
+    <summary aria-label="Display preferences" title="Display preferences">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>
+      </svg>
+    </summary>
+    <div class="panel">
+      <strong>Display preferences</strong>
+      <label><input type="checkbox" data-setting="high-contrast"> High contrast</label>
+      <label><input type="checkbox" data-setting="reduced-motion"> Reduce motion</label>
+      <label><input type="checkbox" data-setting="focus-mode"> Enhanced focus</label>
+      <label><input type="checkbox" data-setting="reading-mode"> Reading mode</label>
+      <label>Reading size
+        <select id="reading-size">
+          <option value="small">Small</option>
+          <option value="normal" selected>Normal</option>
+          <option value="large">Large</option>
+        </select>
+      </label>
+    </div>
+  </details>
+  <details class="mobile-nav">
+    <summary>Menu <span aria-hidden="true">☰</span></summary>
+    <div class="panel">{{ partial "menu.html" . }}</div>
+  </details>
 </div>
-
-<div class="nav-container">
-  {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
-</div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Mobile menu toggle functionality
-    const menuToggle = document.querySelector('.mobile-menu-toggle');
-    const navContainer = document.querySelector('.nav-container');
-    
-    if (menuToggle && navContainer) {
-      // Initially hide the menu on mobile
-      if (window.innerWidth <= 768) {
-        navContainer.classList.remove('active');
-      }
-      
-      menuToggle.addEventListener('click', function() {
-        const isExpanded = this.getAttribute('aria-expanded') === 'true';
-        this.setAttribute('aria-expanded', !isExpanded);
-        this.classList.toggle('active');
-        navContainer.classList.toggle('active');
-        
-        // Add a body class to prevent scrolling when menu is open
-        document.body.classList.toggle('menu-open');
-      });
-      
-      // Close menu when clicking on a link
-      const navLinks = navContainer.querySelectorAll('a');
-      navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-          if (window.innerWidth <= 768) {
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.classList.remove('active');
-            navContainer.classList.remove('active');
-            document.body.classList.remove('menu-open');
-          }
-        });
-      });
-      
-      // Escape key closes mobile menu
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && navContainer.classList.contains('active')) {
-          menuToggle.setAttribute('aria-expanded', 'false');
-          menuToggle.classList.remove('active');
-          navContainer.classList.remove('active');
-          document.body.classList.remove('menu-open');
-          menuToggle.focus();
-        }
-      });
-    }
-    
-    // Accessibility Controls
-    initAccessibilityControls();
-  });
-  
-  function initAccessibilityControls() {
-    const highContrastToggle = document.getElementById('high-contrast-toggle');
-    const reducedMotionToggle = document.getElementById('reduced-motion-toggle');
-    const focusOutlineToggle = document.getElementById('focus-outline-toggle');
-    
-    // Load saved preferences
-    const preferences = {
-      highContrast: localStorage.getItem('accessibility-high-contrast') === 'true',
-      reducedMotion: localStorage.getItem('accessibility-reduced-motion') === 'true' || 
-                     window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-      focusMode: localStorage.getItem('accessibility-focus-mode') === 'true'
-    };
-    
-    // Apply saved preferences
-    if (preferences.highContrast) {
-      document.body.classList.add('high-contrast-mode');
-      highContrastToggle.setAttribute('aria-pressed', 'true');
-      highContrastToggle.classList.add('active');
-    }
-    
-    if (preferences.reducedMotion) {
-      document.body.classList.add('reduced-motion-mode');
-      reducedMotionToggle.setAttribute('aria-pressed', 'true');
-      reducedMotionToggle.classList.add('active');
-    }
-    
-    if (preferences.focusMode) {
-      document.body.classList.add('enhanced-focus-mode');
-      focusOutlineToggle.setAttribute('aria-pressed', 'true');
-      focusOutlineToggle.classList.add('active');
-    }
-    
-    // High Contrast Toggle
-    if (highContrastToggle) {
-      highContrastToggle.addEventListener('click', function() {
-        const isActive = document.body.classList.toggle('high-contrast-mode');
-        this.setAttribute('aria-pressed', isActive);
-        this.classList.toggle('active', isActive);
-        localStorage.setItem('accessibility-high-contrast', isActive);
-        
-        // Announce the change
-        announceAccessibilityChange('High contrast mode ' + (isActive ? 'enabled' : 'disabled'));
-      });
-    }
-    
-    // Reduced Motion Toggle
-    if (reducedMotionToggle) {
-      reducedMotionToggle.addEventListener('click', function() {
-        const isActive = document.body.classList.toggle('reduced-motion-mode');
-        this.setAttribute('aria-pressed', isActive);
-        this.classList.toggle('active', isActive);
-        localStorage.setItem('accessibility-reduced-motion', isActive);
-        
-        // Announce the change
-        announceAccessibilityChange('Reduced motion mode ' + (isActive ? 'enabled' : 'disabled'));
-      });
-    }
-    
-    // Focus Mode Toggle
-    if (focusOutlineToggle) {
-      focusOutlineToggle.addEventListener('click', function() {
-        const isActive = document.body.classList.toggle('enhanced-focus-mode');
-        this.setAttribute('aria-pressed', isActive);
-        this.classList.toggle('active', isActive);
-        localStorage.setItem('accessibility-focus-mode', isActive);
-        
-        // Announce the change
-        announceAccessibilityChange('Enhanced focus mode ' + (isActive ? 'enabled' : 'disabled'));
-      });
-    }
-  }
-    function announceAccessibilityChange(message) {
-    // Create a live region for screen reader announcements
-    let announcer = document.getElementById('accessibility-announcer');
-    if (!announcer) {
-      announcer = document.createElement('div');
-      announcer.id = 'accessibility-announcer';
-      announcer.setAttribute('aria-live', 'polite');
-      announcer.setAttribute('aria-atomic', 'true');
-      announcer.className = 'sr-only';
-      document.body.appendChild(announcer);
-    }
-    
-    // Clear and set new message
-    announcer.textContent = '';
-    setTimeout(() => {
-      announcer.textContent = message;
-    }, 100);
-  }
-</script>

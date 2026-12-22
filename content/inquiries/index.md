@@ -1,28 +1,18 @@
 +++
-title = "Agent/Editor Inquiries"
-date = 2025-04-30T12:00:00-07:00
-draft = false
-description = "Contact information for literary agents and editors interested in Jeffrey A. Zyjeski's work."
+title = "Agent & editor inquiries"
+manuscript = "The Wheel of Meat"
+description = "Jeffrey A. Zyjeski is seeking literary representation for his novel The Wheel of Meat. Contact him for manuscript inquiries."
 hide_date = true
-compact_header = true
 +++
 
-For agent or editor inquiries, please visit [agent.zyjeski.com](https://agent.zyjeski.com) or email [jeff@zyjeski.com](mailto:jeff@zyjeski.com).
+## The Wheel of Meat
 
----
+When Lilith asks Silas how many lives he’s lived, he thinks they’re playing one of their usual philosophical games. Then she tells him she’s seen them.
 
-### The Karmic Protocol
+Jeffrey A. Zyjeski is seeking literary representation for *The Wheel of Meat*. For manuscript inquiries, email [jeff@zyjeski.com](mailto:jeff@zyjeski.com?subject=The%20Wheel%20of%20Meat).
 
-**Word Count:** 89,400 words  
-**Genre:** Speculative thriller with a spiritual edge
+## About the author
 
-A quantum VR headset promises rapid Buddhist awakening, igniting a conflict between seekers of digital enlightenment and the corporate-government forces bent on controlling it. Told through alternating third-person perspectives, the story blends technological intrigue with meditative insight. The manuscript is complete, professionally edited, and stands alone while offering series potential.
+Jeffrey A. Zyjeski holds degrees in English literature and law from the University of Connecticut. His fiction draws on more than 25 years in government relations and 30 years of mindfulness practice.
 
-**Author Background**  
-Jeffrey A. Zyjeski holds degrees in English Literature and Jurisprudence from the University of Connecticut. With over 25 years in government relations and 30 years of mindfulness practice, he brings regulatory insight and spiritual depth to narratives about consciousness-altering tech.
-
-**Comparable Titles**  
-Fans of Ted Chiang's *Exhalation*, Matt Haig's *The Midnight Library*, and Emily St. John Mandel's *Station Eleven* will find familiar territory. Readers who enjoyed Dave Eggers' *The Circle* and Cixin Liu's *The Three-Body Problem* will appreciate its high-stakes tech focus.
-
-Personalized query letter and sample pages available on request.
-
+His latest published novel is [*The Karmic Protocol*]({{< relref "/books/the-protocol-vol1" >}}).

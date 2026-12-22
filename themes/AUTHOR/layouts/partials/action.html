@@ -1,0 +1,13 @@
+{{- if .Params.externalLink -}}
+  Listen on Spoken.Press ↗
+{{- else if eq .Section "books" -}}
+  View book →
+{{- else if eq .Section "stories" -}}
+  Read story →
+{{- else if eq .Section "audio" -}}
+  Listen →
+{{- else if eq .Section "posts" -}}
+  Read post →
+{{- else -}}
+  Explore →
+{{- end -}}

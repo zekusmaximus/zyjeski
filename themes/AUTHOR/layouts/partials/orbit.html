@@ -1,0 +1,16 @@
+<svg class="orbit" viewBox="-320 -270 640 540" fill="none" stroke="#629daa" stroke-width=".75" aria-hidden="true">
+  <circle r="218"/>
+  <circle r="231" stroke-dasharray="1 6" stroke-width="3"/>
+  <circle r="248" stroke="#56748e"/>
+  {{ range slice 30 60 120 150 }}
+    <ellipse rx="160" ry="276" transform="rotate({{ . }})" opacity=".55"/>
+  {{ end }}
+  <ellipse rx="314" ry="93" transform="rotate(-27)" stroke="#ffbc76"/>
+  <circle cx="258" cy="-149" r="5" fill="#ffbc76"/>
+  <circle cx="-192" cy="104" r="4" fill="#65eedc"/>
+  <g fill="#bad5f0" stroke="none">
+    {{ range seq 0 92 }}
+      <circle cx="{{ sub (mod (mul . 59) 620) 310 }}" cy="{{ sub (mod (mul . . 73) 520) 260 }}" r="{{ cond (eq (mod . 5) 1) 1.6 0.7 }}"/>
+    {{ end }}
+  </g>
+</svg>

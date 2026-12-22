@@ -1,0 +1,2 @@
+{{- $retailer := in (slice "Amazon" "IngramSpark") .store -}}
+<a class="button{{ if not $retailer }} secondary{{ end }}" href="{{ .url }}">{{ if $retailer }}Buy on {{ end }}{{ .store }} &nbsp;↗</a>

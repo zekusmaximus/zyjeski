@@ -9,7 +9,7 @@ show_3d_transition: false
 purchase_links:
   - store: IngramSpark
     url: https://shop.ingramspark.com/b/084?params=Cbd0lhyd41Krol2RFzahrI9dIxmBb8gbIl2UJPBhIE7
-description: SolarPunk Future City
+description: In a city built to grow alongside its people, who gets to decide what progress looks like?
 ---
 <!--StartFragment-->
 

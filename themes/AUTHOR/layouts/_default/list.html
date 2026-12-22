@@ -1,53 +1,49 @@
 {{ define "main" }}
-  <div class="section-header">
-    <h1 class="section-title">{{ .Title }}</h1>
-    
-    <div class="section-description">
-      {{ .Content }}
-    </div>
-  </div>
-  
-  <div class="section-grid">
-    {{ $pages := .RegularPages }}
-    {{ $sections := .Sections }}
-    {{ $combined := union $pages $sections }}
-    
-    {{ range $combined }}
-      <article class="section-item">
-        <a href="{{ if .Params.externalLink }}{{ .Params.externalLink }}{{ else }}{{ .RelPermalink }}{{ end }}" 
-           class="section-item-link"
-           {{ if .Params.externalLink }}target="_blank" rel="noopener"{{ end }}>
+  <section class="wrap listing">
+    <h1>{{ .Title }}</h1>
+    <div class="{{ if .Parent.IsHome }}intro{{ else }}prose{{ end }}">{{ .Content }}</div>
+    {{ $shelf := eq .Section "books" }}
+    <div class="{{ if $shelf }}shelf{{ else }}library{{ end }}">
+      {{ range .Pages }}
+        <article class="entry">
           {{ $page := . }}
-          {{ with .Params.image }}
-            <div class="section-item-image-container">
-              {{ partial "image.html" (dict
-                "src" .
-                "alt" $page.Title
-                "class" "section-item-image"
-                "sizes" "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                "page" $page
-              ) }}
-              <div class="section-item-image-overlay"></div>
-            </div>
-          {{ else }}
-            <div class="section-item-placeholder">
-              <div class="section-item-placeholder-icon">{{ index (slice "⟁" "⧖" "⧗" "⨖" "⨗" "⩐" "⫷" "⫸") (mod .Date.Day 8) }}</div>
-            </div>
+          {{ with or .Params.cover_image .Params.list_image .Params.image }}
+            {{ partial "image.html" (dict "page" $page "src" . "class" "entry-image"
+              "sizes" (cond $shelf "(max-width: 580px) 40vw, 260px" "130px")
+              "widths" (slice 160 320 480 640)) }}
           {{ end }}
-          
-          <h2 class="section-item-title">{{ .Title }}</h2>  
-          {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
-          {{ $dateHuman := .Date | time.Format ":date_medium" }}
-          <time datetime="{{ $dateMachine }}" class="section-item-date">{{ $dateHuman }}</time>
-          
-          <div class="section-item-summary">{{ .Summary | plainify | truncate 120 }}</div>
-          
-          <div class="section-item-read-more">
-            <span class="read-more-text">{{ if .Params.externalLink }}Listen on Spoken.Press{{ else }}Enter{{ end }}</span>
-            <span class="read-more-icon">{{ if .Params.externalLink }}↗{{ else }}→{{ end }}</span>
+          <div>
+            {{ if eq .Section "books" }}
+              <small>{{ .Params.status | default .Params.publication_date }}</small>
+            {{ else if and .IsPage (eq .Section "stories") (gt .ReadingTime 0) (not (in .Params.tags "interactive")) }}
+              <small>{{ .ReadingTime }} min read</small>
+            {{ else if and .IsPage (not .Date.IsZero) }}
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+            {{ end }}
+            <h2><a href="{{ .Params.externalLink | default .RelPermalink }}">{{ .Title }}</a></h2>
+            {{ if .Params.story }}
+              {{ with site.GetPage .Params.story }}<p>{{ .Description }}</p>{{ end }}
+            {{ else if not .Params.externalLink }}
+              {{ with .Description }}<p>{{ . }}</p>{{ end }}
+            {{ end }}
+            <span class="entry-action">{{ partial "action.html" . }}</span>
+            {{ with .Params.story }}
+              <a class="related" href="{{ relref $page . }}">Read story →</a>
+            {{ end }}
           </div>
-        </a>
-      </article>
+        </article>
+      {{ end }}
+    </div>
+    {{ if $shelf }}
+      {{ with site.GetPage "/inquiries" }}
+        {{ $inquiries := .RelPermalink }}
+        {{ with .Params.manuscript }}
+          <aside class="reading-links" aria-label="For literary agents">
+            <span>Seeking representation for <em>{{ . }}</em></span>
+            <a href="{{ $inquiries }}">Agent &amp; editor inquiries →</a>
+          </aside>
+        {{ end }}
+      {{ end }}
     {{ end }}
-  </div>
+  </section>
 {{ end }}
