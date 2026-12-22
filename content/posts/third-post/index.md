@@ -3,7 +3,7 @@ title = "11 Books like Hitchhiker's Guide"
 date = 2026-02-11T09:40:00-07:00
 draft = false
 tags = ['scholarship', 'academic', 'allusions']
-description = 'Listicle'
+description = 'Eleven comic science fiction reads for fans of Douglas Adams.'
 +++
 11 Books to Read If You Love The Hitchhiker’s Guide to the Galaxy
 

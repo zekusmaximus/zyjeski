@@ -1,12 +1,11 @@
 +++
-title = 'Future Law Insider'
+title = 'Newsletter'
+substack = 'https://jeffreyzyjeski.substack.com'
 date = 2023-01-01T08:00:00-07:00
 draft = false
-description = 'Monthly newsletter exploring emerging technology and the future of law.'
+description = 'Get fiction updates or subscribe to Future Law Insider, a monthly newsletter about emerging technology and the law.'
 +++
 
-Welcome to Future Law Insider, where legal expertise meets forward-thinking speculation. As technology races ahead, the gap between innovation and regulation grows wider. This jurisfiction monthly bridges that divide, helping you understand not just what's happening now, but what it means for our legal future.
+## Future Law Insider
 
-Every month, we explore the intersection of emerging technology and legal frameworks through a unique blend of policy analysis and speculative scenarios. From AI liability to space law, from digital rights to synthetic biology, we examine how today's legal decisions shape tomorrow's realities.
-
-[![Subscribe to Future Law Insider on Substack](/images/promotional/substack-banner.jpg)](https://jeffreyzyjeski.substack.com)
+A monthly letter about emerging technology and the law. From AI liability to space exploration, each issue pairs policy analysis with a speculative scenario.

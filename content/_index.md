@@ -1,18 +1,6 @@
 +++
 title = 'Home'
-date = 2025-03-30T08:00:00-07:00
-draft = false
-description = 'Speculative fiction author exploring technology and spirituality through books, stories, and immersive audio.'
+description = 'Speculative fiction by Jeffrey A. Zyjeski. Discover The Karmic Protocol, read short stories and listen to audio fiction.'
+featured_book = '/books/the-protocol-vol1'
+highlights = ['/stories/Tempus-Dimitterre', '/audio/spoken-story-four', '/stories/bart-higgins']
 +++
-
-<div class="home-hero">
-	<p class="home-banner">
-		<a href="https://a.co/d/dycp8GH" aria-label="Order The Forms Must Flow on Amazon">
-			<img src="/images/stories/li-punchline-full.png" alt="Order The Forms Must Flow" loading="lazy">
-		</a>
-	</p>
-	<p class="home-tagline">
-		Author exploring technology and spirituality through novels, short fiction, and immersive audio.
-	</p>
-</div>
-

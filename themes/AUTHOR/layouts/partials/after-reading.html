@@ -1,0 +1,6 @@
+<nav class="reading-links" aria-label="More reading">
+  {{ with .PrevInSection }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+  {{ with .NextInSection }}<a rel="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+</nav>
+{{ partial "social-share.html" . }}
+{{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}

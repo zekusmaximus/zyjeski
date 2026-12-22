@@ -9,6 +9,12 @@ compact_header = true
 
 ## Jeffrey A. Zyjeski
 
+Jeffrey A. Zyjeski explores technology and spirituality through fiction, digital koans and audio experiences. His latest novel, [*The Karmic Protocol*]({{< relref "/books/the-protocol-vol1" >}}), imagines what happens when a group of meditators builds a shortcut to enlightenment.
+
+Drawing on cyberpunk and contemplative traditions, Zyjeski calls this meeting of ancient practice and digital consciousness “Neuro-Digital Enlightenment.”
+
+He is seeking representation for [*The Wheel of Meat*]({{< relref "/inquiries" >}}).
+
 ### Contact
 
 For inquiries, collaborations, or conversations at the edge of code and consciousness:
@@ -16,8 +22,3 @@ For inquiries, collaborations, or conversations at the edge of code and consciou
 - Email: [jeff@zyjeski.com](mailto:jeff@zyjeski.com)
 - Twitter: [@zekusmaximus](https://twitter.com/zekusmaximus)
 - Instagram: [@zekusmaximus](https://instagram.com/zekusmaximus)
-
-Jeffrey A. Zyjeski explores the intersection of technology and spirituality through fiction, koan-like short works, and audio experiences. His work examines how digital consciousness and mystical traditions might converge in a near-future where reality is increasingly mediated by technology.
-
-Drawing from both cyberpunk aesthetics and contemplative practices, Zyjeski's "Neuro-Digital Enlightenment" philosophy proposes that technological disruption of conventional consciousness may open pathways to insights traditionally sought through spiritual disciplines.
-

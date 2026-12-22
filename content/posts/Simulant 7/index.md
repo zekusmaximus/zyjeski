@@ -6,7 +6,7 @@ tags: ['cyberpunk', 'future governance']
 description: Case file for a future trial.
 ---
 
-![Simulant 7](/images/sim7.jpg)
+![Simulant 7](/images/promotional/sim7.jpg)
 
 ## New Dossier Unlocked: casefile.zyjeski.com
 

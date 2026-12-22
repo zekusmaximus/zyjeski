@@ -5,6 +5,7 @@ weight: 1
 slug: "chapter-1"
 type: "story"
 layout: "chapter"
+show_nav: false
 ---
 <!-- Chapter 1 - The Eternal Return of the Digital Self -->
 <style>

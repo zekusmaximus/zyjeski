@@ -1,20 +1,21 @@
 {{ define "main" }}
-<article class="mx-auto max-w-3xl px-6 py-10">
-  {{ if ne .Params.show_title false }}
-  <header><h1>{{ .Title }}</h1></header>
+  {{ if .IsSection }}
+    {{ $art := (resources.Get "images/backgrounds/landing-background.png").Resize "1440x webp" }}
+    <section class="chapter-intro" style="background-image: linear-gradient(#080f1a66, #080f1ad9), url('{{ $art.RelPermalink }}')">
+      {{ .Content }}
+    </section>
+  {{ else }}
+    {{/* The embedded chapters use two legacy paths for the same illustration. */}}
+    {{ $background := resources.Get "images/backgrounds/cyber-bg-1.jpg" }}
+    <article class="chapter">
+      {{ if ne .Params.show_title false }}<h1>{{ .Title }}</h1>{{ end }}
+      {{ replaceRE "/images/(backgrounds/)?cyber-bg-1\\.jpg" $background.RelPermalink .Content | safeHTML }}
+      {{ if ne .Params.show_nav false }}
+        <nav class="wrap reading-links" aria-label="Chapters">
+          {{ with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+          {{ with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+        </nav>
+      {{ end }}
+    </article>
   {{ end }}
-  <div class="content">
-    {{ .Content }}
-  </div>
-  {{ if ne .Params.show_nav false }}
-  <nav class="mt-10 flex justify-between">
-    <div>
-      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} ◀</a>{{ end }}
-    </div>
-    <div>
-      {{ with .NextInSection }}<a href="{{ .RelPermalink }}">▶ {{ .Title }}</a>{{ end }}
-    </div>
-  </nav>
-  {{ end }}
-</article>
 {{ end }}

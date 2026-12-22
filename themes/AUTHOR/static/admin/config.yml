@@ -17,6 +17,10 @@ collections:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Date", name: "date", widget: "datetime"}
       - {label: "Draft", name: "draft", widget: "boolean", default: false}
+      - {label: "Book pitch", name: "description", widget: "text", required: false}
+      - {label: "Genre", name: "genre", widget: "string", required: false}
+      - {label: "Title ending to highlight", name: "title_accent", widget: "string", required: false}
+      - {label: "Manuscript status", name: "status", widget: "string", required: false}
       - {label: "Cover Image", name: "cover_image", widget: "image", required: false}
       - {label: "Series", name: "series", widget: "string", required: false}
       - {label: "Pages", name: "pages", widget: "number", required: false}
@@ -51,7 +55,7 @@ collections:
   
   # Stories/Koans collection
   - name: "stories"
-    label: "Koans"
+    label: "Stories"
     folder: "content/stories"
     create: true
     slug: "{{slug}}"
@@ -65,7 +69,7 @@ collections:
   
   # Audio/Simulations collection
   - name: "audio"
-    label: "Simulations"
+    label: "Audio"
     folder: "content/audio"
     create: true
     slug: "{{slug}}"
@@ -73,6 +77,8 @@ collections:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Date", name: "date", widget: "datetime"}
       - {label: "Draft", name: "draft", widget: "boolean", default: false}
+      - {label: "Spoken.Press URL", name: "externalLink", widget: "string", required: false}
+      - {label: "Artwork", name: "image", widget: "image", required: false}
       - {label: "Audio File", name: "audio_file", widget: "file", required: false}
       - {label: "Transcript", name: "transcript", widget: "markdown", required: false}
       - {label: "Tags", name: "tags", widget: "list", required: false}
@@ -113,9 +119,13 @@ collections:
         file: "content/_index.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
-          - {label: "Date", name: "date", widget: "datetime"}
-          - {label: "Draft", name: "draft", widget: "boolean", default: false}
-          - {label: "Body", name: "body", widget: "markdown"}
+          - {label: "Description", name: "description", widget: "text"}
+          - {label: "Featured book", name: "featured_book", widget: "string", hint: "Hugo page path, e.g. /books/the_forms_must_flow"}
+          - label: "Stories and audio"
+            name: "highlights"
+            widget: "list"
+            hint: "Select three Hugo page paths, e.g. /stories/bart-higgins or /audio/spoken-story-four"
+            field: {label: "Page path", name: "path", widget: "string"}
       - name: "books_section"
         label: "Books Section"
         file: "content/books/_index.md"
@@ -125,7 +135,7 @@ collections:
           - {label: "Draft", name: "draft", widget: "boolean", default: false}
           - {label: "Body", name: "body", widget: "markdown"}
       - name: "stories_section"
-        label: "Koans Section"
+        label: "Stories Section"
         file: "content/stories/_index.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
@@ -133,7 +143,7 @@ collections:
           - {label: "Draft", name: "draft", widget: "boolean", default: false}
           - {label: "Body", name: "body", widget: "markdown"}
       - name: "audio_section"
-        label: "Simulations Section"
+        label: "Audio Section"
         file: "content/audio/_index.md"
         fields:
           - {label: "Title", name: "title", widget: "string"}
@@ -165,14 +175,6 @@ collections:
             fields:
               - {label: "Author", name: "author", widget: "string"}
               - {label: "Description", name: "description", widget: "string"}
-              - {label: "Featured Title 1", name: "featured_title_1", widget: "string", required: false}
-              - {label: "Featured Subtitle 1", name: "featured_subtitle_1", widget: "string", required: false}
-              - {label: "Featured Image 1", name: "featured_image_1", widget: "string", required: false}
-              - {label: "Featured Link 1", name: "featured_link_1", widget: "string", required: false}
-              - {label: "Featured Title 2", name: "featured_title_2", widget: "string", required: false}
-              - {label: "Featured Subtitle 2", name: "featured_subtitle_2", widget: "string", required: false}
-              - {label: "Featured Image 2", name: "featured_image_2", widget: "string", required: false}
-              - {label: "Featured Link 2", name: "featured_link_2", widget: "string", required: false}
               - label: "Social Media"
                 name: "social"
                 widget: "object"

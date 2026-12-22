@@ -1,153 +1,36 @@
 {{ define "main" }}
-  <article class="book-single content-container" data-content-type="book">
-    <!-- Mobile Reading Controls with Collapsible Toggle -->
-    <div class="mobile-reading-wrapper">
-      <button class="reading-controls-toggle" aria-expanded="false" aria-label="Toggle reading controls" title="Reading options">
-        <span aria-hidden="true">⚙️</span>
-      </button>
-      <div class="mobile-reading-controls collapsed" role="toolbar" aria-label="Reading options" aria-hidden="true">
-        <button class="reading-mode-toggle" aria-pressed="false" aria-label="Toggle reading mode">
-          <span class="icon-eye" aria-hidden="true">👁</span>
-          <span class="control-text">Reading Mode</span>
-        </button>
-        <button class="font-size-toggle" aria-label="Adjust font size">
-          <span class="icon-text" aria-hidden="true">Aa</span>
-          <span class="control-text">Font Size</span>
-        </button>
+  <article class="wrap book{{ if not .Params.cover_image }} no-cover{{ end }}">
+    <header>
+      <a class="eyebrow" href="{{ relref . "/books" }}">← Books</a>
+      <h1>{{ .Title }}</h1>
+      <p class="meta">
+        {{ with .Params.series }}{{ . }} · {{ end }}
+        {{ with .Params.pages }}{{ . }} pages · {{ end }}
+        {{ with .Params.publication_date }}Published {{ . }}{{ else }}{{ .Params.status }}{{ end }}
+      </p>
+      <div class="actions">
+        {{ range .Params.purchase_links }}{{ partial "purchase.html" . }}{{ end }}
       </div>
+    </header>
+    <div class="book-art">
+      {{ partial "image.html" (dict "src" .Params.cover_image "page" . "alt" (printf "Cover of %s" .Title)
+        "loading" "eager" "sizes" "(max-width: 680px) 60vw, 350px") }}
     </div>
-
-    <div class="book-header content-header">
-      <h1 class="book-title content-title">{{ .Title }}</h1>
-      
-      {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
-      {{ $dateHuman := .Date | time.Format ":date_long" }}
-      <time datetime="{{ $dateMachine }}" class="book-date content-date">{{ $dateHuman }}</time>
-    </div>
-    
-    <div class="book-container">
-      <div class="book-cover">
-        {{ with .Params.cover_image }}
-          <div class="content-image-container">
-            {{ partial "image.html" (dict
-              "src" .
-              "alt" (printf "Cover for %s" $.Title)
-              "class" "book-cover-img content-image"
-              "sizes" "(max-width: 768px) 50vw, (max-width: 1200px) 30vw, 25vw"
-              "page" $
-            ) }}
-          </div>
-        {{ else }}
-          <div class="book-cover-placeholder">
-            <div class="book-cover-title">{{ $.Title }}</div>
-          </div>
-        {{ end }}
-        
-        <div class="book-meta">
-          {{ with .Params.series }}
-            <div class="book-series">{{ . }}</div>
-          {{ end }}
-          
-          {{ with .Params.pages }}
-            <div class="book-pages">{{ . }} pages</div>
-          {{ end }}
-          
-          {{ with .Params.publication_date }}
-            <div class="book-pub-date">Published: {{ . }}</div>
-          {{ end }}
-        </div>
-        
-        {{ with .Params.purchase_links }}
-          <div class="book-purchase">
-            {{ range . }}
-              <a href="{{ .url }}" class="purchase-button touch-target" target="_blank" rel="noopener noreferrer">
-                {{ .store }}
-              </a>
-            {{ end }}
-          </div>
-        {{ end }}
-      </div>
-      
-      <div class="book-content main-content" role="main">
-        <div class="book-synopsis">
-          <h2 class="book-section-title">Synopsis</h2>
-          
-          <!-- Special formatting for AI dialogue synopsis if present -->
-          {{ if .Params.ai_synopsis }}
-            <div class="ai-dialogue">
-              {{ range .Params.ai_synopsis }}
-                <div class="dialogue-entry {{ .speaker | lower }}">
-                  <div class="dialogue-speaker">{{ .speaker }}</div>
-                  <div class="dialogue-text">{{ .text | markdownify }}</div>
-                </div>
-              {{ end }}
-            </div>
-          {{ else }}
-            <!-- Regular synopsis -->
-            <div class="regular-synopsis">
-              {{ .Content }}
-            </div>
-          {{ end }}
-        </div>
-        
-        <!-- Additional book sections -->
-        {{ with .Params.reviews }}
-          <div class="book-reviews expandable-content">
-            <button class="section-toggle" aria-expanded="false" aria-controls="reviews-content">
-              <h2 class="book-section-title">Reviews</h2>
-              <span class="expand-icon" aria-hidden="true">▼</span>
-            </button>
-            <div class="reviews-content" id="reviews-content" aria-hidden="true">
-              {{ range . }}
-                <div class="book-review">
-                  <div class="review-text">"{{ .text }}"</div>
-                  <div class="review-author">— {{ .author }}</div>
-                </div>
-              {{ end }}
-            </div>
-          </div>
-        {{ end }}
-        
-        {{ with .Params.excerpt }}
-          <div class="book-excerpt expandable-content">
-            <button class="section-toggle" aria-expanded="false" aria-controls="excerpt-content">
-              <h2 class="book-section-title">Excerpt</h2>
-              <span class="expand-icon" aria-hidden="true">▼</span>
-            </button>
-            <div class="excerpt-content" id="excerpt-content" aria-hidden="true">
-              {{ . | markdownify }}
-            </div>
-          </div>
-        {{ end }}
-      </div>
-    </div>
-
-    <!-- Content Navigation -->
-    <nav class="content-navigation" role="navigation" aria-label="Content navigation">
-      {{ with .PrevInSection }}
-        <a href="{{ .RelPermalink }}" class="nav-prev touch-target" rel="prev">
-          <span class="nav-arrow" aria-hidden="true">←</span>
-          <span class="nav-text">
-            <span class="nav-label">Previous</span>
-            <span class="nav-title">{{ .Title }}</span>
-          </span>
-        </a>
+    <div class="prose">
+      {{ with .Params.ai_synopsis }}
+        {{ range . }}<p><strong>{{ .speaker }}</strong> {{ .text | markdownify }}</p>{{ end }}
+      {{ else }}
+        {{ .Content }}
       {{ end }}
-      
-      {{ with .NextInSection }}
-        <a href="{{ .RelPermalink }}" class="nav-next touch-target" rel="next">
-          <span class="nav-text">
-            <span class="nav-label">Next</span>
-            <span class="nav-title">{{ .Title }}</span>
-          </span>
-          <span class="nav-arrow" aria-hidden="true">→</span>
-        </a>
+      {{ with .Params.reviews }}
+        <details><summary>Reviews</summary>
+          {{ range . }}<blockquote>{{ .text }} <cite>— {{ .author }}</cite></blockquote>{{ end }}
+        </details>
       {{ end }}
-    </nav>
-    
-    {{ partial "social-share.html" . }}
-    
-    {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+      {{ with .Params.excerpt }}
+        <details><summary>Excerpt</summary>{{ . | markdownify }}</details>
+      {{ end }}
+    </div>
+    <div class="book-links">{{ partial "after-reading.html" . }}</div>
   </article>
-  
 {{ end }}

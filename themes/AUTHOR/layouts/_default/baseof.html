@@ -18,321 +18,39 @@
   }
   </script>
   {{ end }}
-  
-  <!-- Add mobile viewport and touch icon meta tags -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="format-detection" content="telephone=no">
-  <meta name="theme-color" content="#0a0a14">
-    <!-- Add any favicon/touch icons here -->
-  
-  <!-- Performance-optimized CSS loading -->
-  {{ partialCached "head/css.html" . }}
-  
-  <!-- Animation performance CSS -->
-  {{ $animationsCSS := resources.Get "css/animations-optimized.css" }}
-  {{ $animationsCSS = $animationsCSS | resources.Minify }}
-  <link rel="preload" href="{{ $animationsCSS.RelPermalink }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="{{ $animationsCSS.RelPermalink }}"></noscript>
-  
-  <!-- Progressive Enhancement CSS -->
-  {{ $progressiveCSS := resources.Get "css/progressive-enhancement.css" }}
-  {{ $progressiveCSS = $progressiveCSS | resources.Minify }}
-  <link rel="stylesheet" href="{{ $progressiveCSS.RelPermalink }}">
 
-  <!-- Feature Flags - Emergency shutoff controls for progressive features -->
-  <!--
-    These flags provide instant on/off control without code changes.
-
-    Use cases for disabling features:
-    - Performance issues on production
-    - Bug discovered in specific feature
-    - A/B testing different feature combinations
-    - Gradual rollout of new features
-
-    Each feature has device/capability requirements checked by progressive-enhancement.js
-    even when flag is true. Setting to false completely prevents loading.
-  -->
-  <script>
-    window.FEATURE_FLAGS = {
-      // Mandala 3D effects - WebGL-based depth and parallax on mandala grid
-      // Requirements: Desktop only (no touch), high performance, WebGL support
-      // Disable if: WebGL issues reported, performance problems on mid-range desktops
-      mandala3D: true,
-
-      // Complex animations - Glitch effects, scroll reveals, hover animations
-      // Requirements: Medium+ performance, respects prefers-reduced-motion
-      // Disable if: Animation performance issues, accessibility concerns
-      animations: true,
-
-      // Audio visualization - WebAudio API canvas visualizer on audio pages
-      // Requirements: Medium+ performance, WebAudio API support, audio routes only
-      // Disable if: Audio API issues, performance problems on audio pages
-      audioVisualization: true,
-
-      // Advanced image optimization - Format detection, responsive images, lazy loading
-      // Requirements: None (progressive enhancement, works on all devices)
-      // Disable if: Image loading issues, CDN/format problems detected
-      imageOptimization: true,
-
-      // Global emergency fix - should stay off unless actively troubleshooting
-      emergencyFix: false
-    };
-  </script>
-
-  <!-- CSS Debug Information (development only) -->
-  {{ partialCached "debug/css-debug.html" . }}
-  {{ partialCached "head/module-publish.html" . }}
-
-  <!-- GLOBAL EMERGENCY FIX - Disable all progressive features and fix images -->
-  <script>
-if (window.FEATURE_FLAGS && window.FEATURE_FLAGS.emergencyFix) {
-/*! GLOBAL EMERGENCY FIX for broken images and modules - DO NOT REMOVE */
-console.log('ðŸš¨ EMERGENCY: Loading global image fix...');
-
-// IMMEDIATE FIX: Override broken imports
-(function() {
-  'use strict';
-
-  // Disable all image optimization
-  if (typeof window !== 'undefined') {
-    window.ResponsiveImages = { enabled: false };
-    window.ImageOptimization = { enabled: false };
-    window.AVIFSupport = { enabled: false };
-
-    if (window.generateResponsiveImage) window.generateResponsiveImage = () => false;
-    if (window.convertToAVIF) window.convertToAVIF = () => false;
-    if (window.createResponsiveSrcset) window.createResponsiveSrcset = () => false;
-  }
-
-  // Override dynamic imports for broken modules
-  const brokenModules = [
-    '/js/features/mandala-3d.js', '/js/features/prayer-wheel.js',
-    '/js/features/particles.js', '/js/features/animations.js',
-    '/js/features/audio-visualization.js', '/js/features/background-effects.js',
-    '/js/social-sharing.js', './features/mandala-3d.js', './features/prayer-wheel.js',
-    './features/particles.js', './features/animations.js',
-    './features/audio-visualization.js', './features/background-effects.js'
-  ];
-
-  const originalImport = window.import;
-
-  function safeImport(modulePath) {
-    const normalizedPath = modulePath.replace(/^\.\//, '/js/');
-
-    if (brokenModules.some(broken => normalizedPath.includes(broken) || modulePath.includes(broken))) {
-      console.log(`âš ï¸ Blocking broken module: ${modulePath}`);
-      return Promise.resolve({
-        initMandala3D: () => console.log('ðŸ”§ Mandala3D fallback'),
-        initPrayerWheel: () => console.log('ðŸ”§ PrayerWheel fallback'),
-        initParticles: () => console.log('ðŸ”§ Particles fallback'),
-        initComplexAnimations: () => console.log('ðŸ”§ Animations fallback'),
-        initAudioVisualization: () => console.log('ðŸ”§ AudioViz fallback'),
-        initBackgroundEffects: () => console.log('ðŸ”§ BackgroundFX fallback'),
-        init: () => console.log('ðŸ”§ Module fallback'),
-        default: () => console.log('ðŸ”§ Default fallback')
-      });
-    }
-
-    return originalImport ? originalImport(modulePath).catch(() => Promise.resolve({ init: () => {} })) : Promise.resolve({ init: () => {} });
-  }
-
-  if (window.import) window.import = safeImport;
-})();
-
-// FIX IMAGES
-function fixImages() {
-  const images = document.querySelectorAll('img');
-  let fixedCount = 0;
-
-  images.forEach(img => {
-    const src = img.src;
-    if (src && (src.includes('.avif') || src.includes('_q95') || src.includes('_1024w') || !img.complete || img.naturalWidth === 0)) {
-      let fixedSrc = src
-        .replace(/_\d+w_q\d+\.avif$/, '.jpg')
-        .replace(/_\d+w\.avif$/, '.jpg')
-        .replace(/\.avif$/, '.jpg')
-        .replace(/_\d+w_q\d+\.webp$/, '.jpg')
-        .replace(/_\d+w\.webp$/, '.jpg')
-        .replace(/\.webp$/, '.jpg')
-        .replace(/_\d+w_q\d+$/, '')
-        .replace(/_\d+w$/, '')
-        .replace(/_q\d+$/, '');
-
-      if (!fixedSrc.match(/\.(jpg|jpeg|png|gif|svg)$/i)) {
-        fixedSrc += '.jpg';
-      }
-
-      img.src = fixedSrc;
-      img.removeAttribute('srcset');
-      img.removeAttribute('data-src');
-      img.removeAttribute('data-srcset');
-      img.removeAttribute('loading');
-      img.classList.remove('lazy', 'lazyload', 'lazyloading', 'lazyloaded');
-
-      fixedCount++;
-      console.log('ðŸ”§ Fixed image:', fixedSrc);
-    }
-  });
-
-  return fixedCount;
-}
-
-// OVERRIDE PROGRESSIVE ENHANCEMENT
-function fixProgressiveEnhancement() {
-  const check = () => {
-    if (window.ProgressiveEnhancement) {
-      const pe = window.ProgressiveEnhancement;
-
-      ['loadMandala3D', 'loadPrayerWheelAnimation', 'loadParticleEffects',
-       'loadComplexAnimations', 'loadAudioVisualization', 'loadBackgroundEffects'].forEach(method => {
-        if (pe[method]) {
-          pe[method] = async () => {
-            console.log(`ðŸ”§ ${method}: Using fallback`);
-            if (method === 'loadMandala3D') pe.loadBasicMandala?.();
-            if (method === 'loadPrayerWheelAnimation') pe.loadBasicAudioPlayer?.();
-            return Promise.resolve();
-          };
-        }
-      });
-    } else {
-      setTimeout(check, 100);
-    }
-  };
-  check();
-}
-
-// RUN FIXES
-document.addEventListener('DOMContentLoaded', () => {
-  console.log('ðŸš¨ EMERGENCY: Applying global fixes...');
-  fixImages();
-  fixProgressiveEnhancement();
-
-  // Setup observer for new images
-  new MutationObserver(mutations => {
-    mutations.forEach(mutation => {
-      mutation.addedNodes.forEach(node => {
-        if (node.nodeType === 1 && (node.tagName === 'IMG' || (node.querySelectorAll && node.querySelectorAll('img').length))) {
-          fixImages();
-        }
-      });
-    });
-  }).observe(document.body, { childList: true, subtree: true });
-
-  // Periodic safety check
-  setInterval(fixImages, 5000);
-
-  console.log('âœ… EMERGENCY: Global fix active');
-});
-
-// Run immediately if DOM is ready
-if (document.readyState !== 'loading') {
-  fixImages();
-  fixProgressiveEnhancement();
-}
-
-console.log('âœ… EMERGENCY: Fix script loaded');
-}
-  </script>
+  <meta name="theme-color" content="#080f1a">
+  {{ with resources.Get "css/publication.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ with resources.Get "js/publication.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" defer></script>
+  {{ end }}
 </head>
 <body>
-  <!-- Skip Links for Accessibility -->
-  <div class="skip-links" aria-label="Skip links">
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    <a href="#navigation" class="skip-link">Skip to navigation</a>
-  </div>
-  
-  <!-- Loading indicator for progressive enhancement -->
-  <div class="loading-indicator" aria-hidden="true">
-    <div class="loading-spinner"></div>
-  </div>
-  
-  <div class="page-container">
-    <header id="navigation" role="banner">
-      {{ partial "header.html" . }}
-    </header>
-    
-    <main id="main-content" role="main">
-      {{ block "main" . }}{{ end }}
-    </main>
-      <footer role="contentinfo">
-      {{ partial "footer.html" . }}
-    </footer>
-  </div>
-  <!-- Reader Journey features disabled -->
-  {{/* onboarding-flow.html removed */}}
-  {{/* progress-tracker.html removed */}}
-  {{/* contextual-navigation.html removed */}}
-  {{/* achievement-system.html removed */}}
-
-  <!-- JavaScript Module Load Sequence -->
-  <!-- CRITICAL: Scripts must load in this exact order -->
-
-  <!-- 1. Image Optimizer - Loads early for critical path performance -->
-  {{ $imageOptimizerJS := resources.Get "js/image-optimizer.js" }}
-  {{ $imageOptimizerJS = $imageOptimizerJS | resources.Minify }}
-  <script src="{{ $imageOptimizerJS.RelPermalink }}" defer></script>
-
-  <!-- 2. Progressive Enhancement - Detects capabilities, determines feature set -->
-  {{ $progressiveEnhancementJS := resources.Get "js/progressive-enhancement.js" }}
-  {{ $progressiveEnhancementJS = $progressiveEnhancementJS | resources.Minify }}
-  <script src="{{ $progressiveEnhancementJS.RelPermalink }}" defer></script>
-
-  <!-- 3. Code Splitting Manager - Loads route-specific modules on demand -->
-  {{ $codeSplittingJS := resources.Get "js/code-splitting.js" }}
-  {{ $codeSplittingJS = $codeSplittingJS | resources.Minify }}
-  <script src="{{ $codeSplittingJS.RelPermalink }}" defer></script>
-
-  <!-- 4. Main - Core functionality, waits for progressive enhancement ready event -->
-  {{ $mainJS := resources.Get "js/main.js" }}
-  {{ $mainJS = $mainJS | resources.Minify }}
-  <script src="{{ $mainJS.RelPermalink }}" defer></script>
-
-  <!-- Mobile Reading Experience is embedded in main.js -->
-  
-  <!-- Simple device detection for basic responsive behavior -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    {{ partial "header.html" . }}
+  </header>
+  <main id="main-content" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    {{ partial "footer.html" . }}
+  </footer>
+  {{ if .IsHome }}
+  <!-- Keep Netlify Identity login callbacks available on the landing page. -->
   <script>
-    (function() {
-      // Basic device detection
-      const isMobile = window.matchMedia('(max-width: 767px)').matches;
-      const isTouch = 'ontouchstart' in window;
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      
-      // Apply basic classes
-      document.documentElement.classList.add(
-        isMobile ? 'mobile' : 'desktop',
-        isTouch ? 'touch' : 'no-touch',
-        prefersReducedMotion ? 'reduce-motion' : 'motion-ok'
-      );
-      
-      // Remove loading indicator after a delay
-      setTimeout(() => {
-        const loader = document.querySelector('.loading-indicator');
-        if (loader) loader.style.display = 'none';
-      }, 3000);
-      
-      // Basic error handling
-      window.addEventListener('error', (e) => {
-        console.warn('Script error:', e.message);
-        document.body.classList.add('enhancement-fallback');
-      });
-    })();
-  </script>
-  
-  <!-- Netlify Identity Widget -->
-  <script>
-    function initNetlifyIdentity() {
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on("init", user => {
-          if (!user) {
-            window.netlifyIdentity.on("login", () => {
-              document.location.href = "/admin/";
-            });
-          }
-        });
-      }
+    if (/(?:^#|&)(?:invite|confirmation|recovery|email_change|access)_token=/.test(location.hash)) {
+      const widget = document.createElement("script");
+      widget.src = "https://identity.netlify.com/v1/netlify-identity-widget.js";
+      widget.onload = () => {
+        window.netlifyIdentity.on("login", () => location.assign("/admin/"));
+        window.netlifyIdentity.init();
+      };
+      document.head.append(widget);
     }
   </script>
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer onload="initNetlifyIdentity()"></script>
+  {{ end }}
 </body>
 </html>
